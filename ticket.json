@@ -1,7 +1,7 @@
 {
-  "restaurante": "Taquería · Torres Adalid 1353, Narvarte Poniente",
-  "fecha": "2026-09-23",
-  "cumpleanera": "leti",
+  "restaurante": "Don Frank Taquería · Sucursal Pitágoras",
+  "fecha": "2026-12-08",
+  "cumpleanera": "laura",
   "propina": 0.10,
   "comensales": [
     {"id": "irene", "nombre": "Irene"},
@@ -11,18 +11,23 @@
     {"id": "christian", "nombre": "Christian"}
   ],
   "items": [
-    {"id": "agua-ciel",   "nombre": "Agua Mineral Ciel",        "cantidad": 3, "precio": 48},
-    {"id": "alfalfa",     "nombre": "Agua de Alfalfa 450 ml",   "cantidad": 1, "precio": 49},
-    {"id": "manzana",     "nombre": "Agua de Manzana 950 ml",   "cantidad": 1, "precio": 64},
-    {"id": "michelada",   "nombre": "Michelada (preparado)",    "cantidad": 1, "precio": 19},
-    {"id": "coca",        "nombre": "Coca Cola 355 ml",         "cantidad": 1, "precio": 48},
-    {"id": "lengua",      "nombre": "Taco de Lengua",           "cantidad": 1, "precio": 49},
-    {"id": "suadero",     "nombre": "Taco de Suadero",          "cantidad": 5, "precio": 28},
-    {"id": "tripa",       "nombre": "Taco de Tripa (dorada)",   "cantidad": 5, "precio": 28},
-    {"id": "pastor-7",    "nombre": "Taco de Pastor (orden 7 pz)", "cantidad": 7, "precio": 28},
-    {"id": "cabeza",      "nombre": "Taco de Cabeza (maciza)",  "cantidad": 1, "precio": 28},
-    {"id": "campechano",  "nombre": "Taco Campechano",          "cantidad": 1, "precio": 28},
-    {"id": "pastor-1",    "nombre": "Taco de Pastor (suelto)",  "cantidad": 1, "precio": 28}
+    {"id": "coca",             "nombre": "Coca Cola 355 ml",                          "cantidad": 1, "precio": 52},
+    {"id": "coca-sin-azucar",  "nombre": "Coca Cola sin Azúcar 355 ml",               "cantidad": 1, "precio": 52},
+    {"id": "suero-450",        "nombre": "Suero preparado 450 ml",                    "cantidad": 1, "precio": 76},
+    {"id": "suero-950",        "nombre": "Suero preparado 950 ml",                    "cantidad": 2, "precio": 93},
+    {"id": "pastor",           "nombre": "Taco de Pastor (poca cebolla)",             "cantidad": 2, "precio": 63},
+    {"id": "suadero",          "nombre": "Taco de Suadero",                           "cantidad": 2, "precio": 63},
+    {"id": "tripa",            "nombre": "Taco de Tripa (dorado)",                    "cantidad": 1, "precio": 63},
+    {"id": "pollo",            "nombre": "Taco de Pollo",                             "cantidad": 1, "precio": 67},
+    {"id": "lengua-clasico",   "nombre": "Taco de Lengua Clásico",                    "cantidad": 1, "precio": 49},
+    {"id": "tripa-clasico",    "nombre": "Taco de Tripa Clásico (dorado)",            "cantidad": 3, "precio": 28},
+    {"id": "suadero-clasico",  "nombre": "Taco de Suadero Clásico",                   "cantidad": 1, "precio": 28},
+    {"id": "cabeza-clasico",   "nombre": "Taco de Cabeza Clásico (maciza)",           "cantidad": 1, "precio": 28},
+    {"id": "pastor-queso",     "nombre": "Taco de Pastor Clásico con queso extra",    "cantidad": 1, "precio": 42},
+    {"id": "pastor-sin-ceb",   "nombre": "Taco de Pastor Clásico (sin cebolla)",      "cantidad": 4, "precio": 28},
+    {"id": "pastor-clasico",   "nombre": "Taco de Pastor Clásico",                    "cantidad": 1, "precio": 28},
+    {"id": "torta-pastor",     "nombre": "Torta de Pastor con queso extra (para llevar)", "cantidad": 1, "precio": 160},
+    {"id": "pay-limon",        "nombre": "Pay de Limón",                              "cantidad": 1, "precio": 64}
   ],
-  "total_ticket": 933
+  "total_ticket": 1343
 }

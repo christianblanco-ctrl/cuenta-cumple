@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cuenta del cumple de Leti</title>
+<title>Cuenta del cumple</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -77,7 +77,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Cuenta del cumple de Leti</h1>
+    <h1 id="titulo">Cuenta del cumple</h1>
     <div class="sub" id="sub">Cargando ticket…</div>
   </header>
 
@@ -252,7 +252,7 @@ function renderItems(r){
       </div>
       <div class="claims">${st}${tags}</div>
     </div>`;
-  }).join("") + `<p class="muted small">Si algo lo compartieron, márquenlo todos los que lo tomaron y se divide en partes iguales. Lo que nadie reclame se suma a lo de Leti, que se reparte entre los ${r.pagan.length} demás.</p>`;
+  }).join("") + `<p class="muted small">Si algo lo compartieron, márquenlo todos los que lo tomaron y se divide en partes iguales. Lo que nadie reclame se suma a lo de ${nombre(ticket.cumpleanera)}, que se reparte entre los ${r.pagan.length} demás.</p>`;
 }
 
 function renderResumen(r){
@@ -261,13 +261,13 @@ function renderResumen(r){
   if (me) {
     const c = r.cuentas[me];
     if (me === leti) {
-      html += `<div class="card"><div class="muted small">Leti</div><div class="big">${money(0)}</div>
+      html += `<div class="card"><div class="muted small">${nombre(leti)}</div><div class="big">${money(0)}</div>
         <div class="muted small" style="margin-top:6px">¡Feliz cumpleaños! Tu parte (${money(r.letiTotal)}) la pagan los demás.</div></div>`;
     } else {
       html += `<div class="card"><div class="muted small">Te toca pagar, ${nombre(me)}</div><div class="big">${money(c.total)}</div>
         ${r.detalle[me].map(([it, n, cost, sh]) => `<div class="line"><span>${n > 1 ? n + " × " : ""}${it.nombre}${sh ? ' <span class="m">(compartido)</span>' : ""}</span><span>${money(cost)}</span></div>`).join("")}
         <div class="line sep"><span>Tu consumo</span><span>${money(c.consumo)}</span></div>
-        <div class="line"><span>Tu parte de lo de Leti <span class="m">(${money(r.letiTotal)} ÷ ${r.pagan.length})</span></span><span>${money(c.parteLeti)}</span></div>
+        <div class="line"><span>Tu parte de lo de ${nombre(leti)} <span class="m">(${money(r.letiTotal)} ÷ ${r.pagan.length})</span></span><span>${money(c.parteLeti)}</span></div>
         <div class="line"><span>Propina ${Math.round(ticket.propina * 100)} %</span><span>${money(c.prop)}</span></div>
         <div class="line sep"><span>Total</span><span>${money(c.total)}</span></div></div>`;
     }
@@ -275,7 +275,7 @@ function renderResumen(r){
   const tot = ticket.items.reduce((a, it) => a + it.cantidad * it.precio, 0);
   const sum = k => r.pagan.reduce((a, id) => a + r.cuentas[id][k], 0);
   html += `<div class="label">Todos</div><div class="card"><table>
-    <tr><th>Quién</th><th>Consumo</th><th>+ Leti</th><th>Propina</th><th>Total</th></tr>
+    <tr><th>Quién</th><th>Consumo</th><th>+ ${nombre(leti)}</th><th>Propina</th><th>Total</th></tr>
     ${ticket.comensales.map(({id}) => { const c = r.cuentas[id];
       return id === leti
         ? `<tr><td>${nombre(id)}</td><td class="muted">${money(r.consumo[id])}</td><td colspan="2" class="muted small">cumpleañera</td><td>${money(0)}</td></tr>`
@@ -285,15 +285,15 @@ function renderResumen(r){
   <div class="line sep"><span>Ticket</span><span>${money(tot)}</span></div>
   <div class="line"><span>Propina ${Math.round(ticket.propina * 100)} %</span><span>${money(tot * ticket.propina)}</span></div>
   <div class="line"><span>A pagar</span><span>${money(tot * (1 + ticket.propina))}</span></div>
-  <div class="line"><span class="m">Lo de Leti: consumo ${money(r.consumo[leti])} + sin reclamar ${money(r.sinReclamar)}</span><span class="m">${money(r.letiTotal)}</span></div>
+  <div class="line"><span class="m">Lo de ${nombre(leti)}: consumo ${money(r.consumo[leti])} + sin reclamar ${money(r.sinReclamar)}</span><span class="m">${money(r.letiTotal)}</span></div>
   </div>`;
-  if (r.sinReclamar > 0) html = `<div class="banner warn">Hay ${money(r.sinReclamar)} sin reclamar. Por ahora se cuentan como de Leti y se reparten entre los demás.</div>` + html;
+  if (r.sinReclamar > 0) html = `<div class="banner warn">Hay ${money(r.sinReclamar)} sin reclamar. Por ahora se cuentan como de ${nombre(ticket.cumpleanera)} y se reparten entre los demás.</div>` + html;
   $("#view-resumen").innerHTML = html;
 }
 
 function renderBar(r){
   if (!me) { $("#barWho").textContent = "Elige tu nombre"; $("#barAmt").textContent = "—"; return; }
-  $("#barWho").textContent = me === ticket.cumpleanera ? "Leti, hoy no pagas" : `${nombre(me)} paga (con propina)`;
+  $("#barWho").textContent = me === ticket.cumpleanera ? `${nombre(me)}, hoy no pagas` : `${nombre(me)} paga (con propina)`;
   $("#barAmt").textContent = money(r.cuentas[me].total);
 }
 
@@ -357,6 +357,8 @@ document.addEventListener("click", e => {
   } catch(e) { $("#sub").textContent = "No se pudo cargar ticket.json"; return; }
   if (me && !ticket.comensales.some(c => c.id === me)) me = null;
   const tot = ticket.items.reduce((a, it) => a + it.cantidad * it.precio, 0);
+  document.title = `Cuenta del cumple de ${nombre(ticket.cumpleanera)}`;
+  $("#titulo").textContent = document.title;
   $("#sub").textContent = `${new Date(ticket.fecha + "T12:00").toLocaleDateString("es-MX", {day:"numeric", month:"long"})} · Ticket ${money(tot)} + ${Math.round(ticket.propina*100)} % de propina`;
   renderBanner();
   render();
